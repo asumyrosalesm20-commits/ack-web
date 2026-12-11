@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 92" fill="none" role="img" aria-label="ACK Logo">
+  <defs>
+    <linearGradient id="ackCopper" x1="8" y1="6" x2="84" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6B458"/>
+      <stop offset="50%" stop-color="#D9822B"/>
+      <stop offset="100%" stop-color="#9A531C"/>
+    </linearGradient>
+    <linearGradient id="ackMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hexagonal Isometric Cube Emblem (faithful to ACK brand mark) -->
+  <g transform="translate(6, 4)">
+    <!-- Outer pointy-top hexagon frame -->
+    <path d="M40 2 L74 21.5 L74 62.5 L40 82 L6 62.5 L6 21.5 Z" fill="url(#ackCopper)"/>
+    <!-- Cutout 1: Upper-right bevel slot -->
+    <polygon points="40,12 65,26 57,30.5 40,20.5 23,30.5 16,26" fill="#0B111B"/>
+    <!-- Cutout 2: Right vertical face opening -->
+    <polygon points="65,33 65,58 44,70 44,45" fill="#0B111B"/>
+    <!-- Cutout 3: Inner small cube left facet -->
+    <polygon points="24,36 37,43.5 37,57 24,49.5" fill="#0B111B"/>
+    <!-- Cutout 4: Inner small cube bottom facet -->
+    <polygon points="24,55 37,62.5 40,60.8 40,70 20,58.5" fill="#0B111B"/>
+    <!-- Inner center highlight bar forming isometric depth -->
+    <polygon points="40,26 55,34.5 40,43 25,34.5" fill="url(#ackCopper)"/>
+  </g>
+
+  <!-- Geometric Wordmark: ACK -->
+  <g transform="translate(96, 20)" fill="url(#ackMetal)">
+    <!-- Letter A (rounded top-left geometric arch) -->
+    <path d="M0 52 L0 26 C0 10 10 0 26 0 L48 0 L48 52 L37 52 L37 33 L11 33 L11 52 Z M11 23 L37 23 L37 10 L26 10 C16 10 11 15 11 23 Z"/>
+    <!-- Letter C (wide rounded-left geometric C) -->
+    <path d="M84 0 L108 0 L108 10 L84 10 C74 10 69 15 69 26 C69 37 74 42 84 42 L108 42 L108 52 L84 52 C67 52 58 42 58 26 C58 10 67 0 84 0 Z"/>
+    <!-- Letter K (vertical stem + bridged geometric arms) -->
+    <path d="M118 0 L129 0 L129 52 L118 52 Z M133 21 L141 21 L156 0 L164 0 L164 7 L149 26 L164 45 L164 52 L156 52 L141 31 L133 31 Z"/>
+  </g>
+</svg>
