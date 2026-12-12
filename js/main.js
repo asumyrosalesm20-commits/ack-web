@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initRoadmaps();
   initFaqs();
   initQuoteWizard();
+  initLightbox();
 });
 
 /* 1. Mobile Navigation Drawer */
@@ -306,4 +307,100 @@ function initQuoteWizard() {
   } else {
     showStep(1);
   }
+}
+
+/* 6. Interactive Photo Lightbox (Zoom & Keyboard Navigation) */
+function initLightbox() {
+  const items = Array.from(document.querySelectorAll('[data-lightbox-item]'));
+  if (!items.length) return;
+
+  const modal = document.createElement('div');
+  modal.className = 'lightbox';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-label', 'Visor de fotografía');
+  modal.innerHTML = `
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-btn lightbox-close" data-lb-close aria-label="Cerrar">✕</button>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-btn lightbox-nav lightbox-prev" data-lb-prev aria-label="Anterior">‹</button>
+        <img src="" alt="" data-lb-img />
+        <button type="button" class="lightbox-btn lightbox-nav lightbox-next" data-lb-next aria-label="Siguiente">›</button>
+      </div>
+      <div class="lightbox-bar">
+        <p data-lb-caption></p>
+        <span class="lightbox-counter" data-lb-counter></span>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  const imgEl = modal.querySelector('[data-lb-img]');
+  const captionEl = modal.querySelector('[data-lb-caption]');
+  const counterEl = modal.querySelector('[data-lb-counter]');
+  const closeBtn = modal.querySelector('[data-lb-close]');
+  const prevBtn = modal.querySelector('[data-lb-prev]');
+  const nextBtn = modal.querySelector('[data-lb-next]');
+
+  let activeGroup = [];
+  let activeIndex = 0;
+
+  function render() {
+    const current = activeGroup[activeIndex];
+    if (!current) return;
+    const img = current.querySelector('img');
+    const src = current.getAttribute('data-lightbox-src') || (img ? img.getAttribute('src') : '');
+    const caption = current.getAttribute('data-lightbox-caption') || (img ? img.getAttribute('alt') : '');
+    imgEl.src = src;
+    imgEl.alt = caption;
+    captionEl.textContent = caption;
+    counterEl.textContent = `${activeIndex + 1} / ${activeGroup.length}`;
+  }
+
+  function openLightbox(triggerEl) {
+    const groupName = triggerEl.getAttribute('data-lightbox-group') || 'default';
+    activeGroup = items.filter(
+      (el) => (el.getAttribute('data-lightbox-group') || 'default') === groupName
+    );
+    activeIndex = Math.max(0, activeGroup.indexOf(triggerEl));
+    render();
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function step(delta) {
+    if (!activeGroup.length) return;
+    activeIndex = (activeIndex + delta + activeGroup.length) % activeGroup.length;
+    render();
+  }
+
+  items.forEach((el) => {
+    el.addEventListener('click', () => openLightbox(el));
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(el);
+      }
+    });
+  });
+
+  closeBtn.addEventListener('click', closeLightbox);
+  prevBtn.addEventListener('click', () => step(-1));
+  nextBtn.addEventListener('click', () => step(1));
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
 }

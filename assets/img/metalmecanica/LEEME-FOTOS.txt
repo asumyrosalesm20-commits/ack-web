@@ -1,0 +1,43 @@
+GUÍA PARA REEMPLAZAR FOTOS ORIGINALES EN LA WEB DE ACK
+======================================================
+Si encuentras las fotos originales en mayor resolución, solo tienes que
+guardarlas en esta misma carpeta con el MISMO nombre exacto del archivo
+(sobrescribiendo el existente) y volver a subir el archivo a GitHub.
+No necesitas tocar nada de código HTML.
+
+NUESTRA PLANTA (Sección #planta):
+- planta-01-capacidad-instalada.jpg        → Nave industrial y armado de estructuras
+- planta-02-corte-cnc.jpg                  → Mesa de corte plasma/oxicorte CNC
+- planta-03-torno-cnc-romi.jpg             → Torno CNC ROMI GL 240M
+
+ESPESADORES (Pestaña 01):
+- espesador-01-estructura-montaje.jpg      → Estructura y montaje de espesador
+- espesador-02-tie-rods.jpg                → Fabricación de tie rods
+- espesador-03-cono-deflector.jpg          → Cono deflector en taller
+- espesador-04-rastra-brazos.jpg           → Brazos de rastra / scrapper
+- espesador-05-cono-engomado.jpg           → Cono deflector engomado
+- espesador-06-sistema-engrase.jpg         → Sistema de engrase y aspersión
+
+MISCELÁNEOS PARA PLANTA (Pestaña 02):
+- miscelaneos-01-caldereria-bridas.jpg     → Calderería pesada con bridas
+- miscelaneos-02-chutes-tolvas.jpg         → Fabricación de chutes y tolvas
+- miscelaneos-03-recipientes-presion.jpg   → Recipientes a presión / tanques
+- miscelaneos-04-tuberias-vulcanizadas.jpg → Tuberías vulcanizadas con bridas
+- miscelaneos-05-rodillos-engomados.jpg    → Rodillos engomados
+- miscelaneos-06-tuberia-hdpe.jpg          → Tubería en HDPE
+
+INGENIERÍA (Pestaña 03):
+- ingenieria-01-escaneo-3d-inversa.jpg     → Escaneo 3D / ingeniería inversa
+- ingenieria-02-modelamiento-cad-piping.jpg → Modelamiento 3D piping CAD
+- ingenieria-03-calculo-esfuerzos-fea.jpg  → Análisis de esfuerzos estructurales FEA
+
+MANTENIMIENTO Y END (Pestaña 04):
+- mantenimiento-01-bomba-warman.jpg        → Mantenimiento de bomba Warman
+- mantenimiento-02-bomba-centrifuga.jpg    → Reparación de bomba centrífuga
+- mantenimiento-03-ensamble-precision.jpg  → Ensamble mecánico de precisión
+- mantenimiento-04-diagnostico-alineamiento.jpg → Diagnóstico y alineamiento láser
+- mantenimiento-05-motores-electricos.jpg  → Mantenimiento de motores
+- mantenimiento-06-ensayos-end-ultrasonido.jpg → Ensayos No Destructivos (END) en campo
+
+BANNER CLIENTES MINEROS (Sección #clientes-metal):
+- mineria-operacion-espesadores.jpg        → Vista panorámica de planta minera con espesadores
