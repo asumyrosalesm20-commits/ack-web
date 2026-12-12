@@ -1,0 +1,751 @@
+/* =========================================================
+   ACK — Editorial Architectural Design System (HAUG-inspired)
+   Palette: Crisp White (#FFFFFF) · Pure Black (#111111) · Steel Gray (#646A73)
+   ========================================================= */
+
+:root {
+  --white: #ffffff;
+  --bg-light: #f2f2f2;
+  --bg-soft: #f7f7f8;
+  --black: #111111;
+  --charcoal: #1c1f24;
+  --gray-dark: #373c44;
+  --gray-brand: #646a73;
+  --gray-mid: #8a9099;
+  --gray-line: #d4d7dc;
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--black);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: min(1280px, 92%);
+  margin-inline: auto;
+}
+
+/* =========================================================
+   Top Navbar — Crisp White + Thin Black Accent (HAUG Style)
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-top: 4px solid var(--black);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  gap: 24px;
+}
+
+.brand-mark img {
+  height: 44px;
+  width: auto;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--black);
+  padding: 8px 0;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gray-brand);
+  transition: width 0.25s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color: var(--gray-brand);
+}
+
+.main-nav a:hover::after,
+.main-nav a.active::after {
+  width: 100%;
+}
+
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--black);
+  color: var(--white);
+  padding: 11px 20px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.header-cta:hover {
+  background: var(--gray-brand);
+  transform: translateY(-1px);
+}
+
+.nav-toggle {
+  display: none;
+  background: var(--white);
+  border: 1px solid var(--gray-line);
+  color: var(--black);
+  width: 42px;
+  height: 42px;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* =========================================================
+   Executive Top Title Strip (Above the 2 Core Business Panels)
+   ========================================================= */
+.hero-headline-strip {
+  background: var(--white);
+  padding: 34px 0 28px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.headline-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.headline-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gray-brand);
+  margin-bottom: 10px;
+}
+
+.headline-kicker::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--gray-brand);
+}
+
+.hero-headline-strip h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 3.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: var(--black);
+}
+
+.hero-headline-strip h1 span {
+  color: var(--gray-brand);
+}
+
+.headline-sub {
+  max-width: 430px;
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--gray-dark);
+}
+
+/* =========================================================
+   Split Core-Business Hero — 2 Massive 50/50 Panels (HAUG 01 / 02)
+   ========================================================= */
+.split-core {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  min-height: 74vh;
+  background: var(--black);
+}
+
+.core-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 64px 44px;
+  overflow: hidden;
+  color: var(--white);
+  isolation: isolate;
+}
+
+.core-panel:first-child {
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.core-panel-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  filter: grayscale(35%) contrast(1.08);
+  transform: scale(1.01);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+}
+
+/* Architectural Gray/Charcoal Overlay (replacing HAUG's red tint) */
+.core-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transition: background 0.45s ease;
+}
+
+.core-panel.panel-01::before {
+  background: linear-gradient(
+    180deg,
+    rgba(68, 74, 84, 0.72) 0%,
+    rgba(28, 32, 38, 0.84) 100%
+  );
+}
+
+.core-panel.panel-02::before {
+  background: linear-gradient(
+    180deg,
+    rgba(26, 29, 34, 0.74) 0%,
+    rgba(17, 17, 17, 0.86) 100%
+  );
+}
+
+.core-panel:hover .core-panel-bg {
+  transform: scale(1.07);
+  filter: grayscale(10%) contrast(1.1);
+}
+
+.core-panel.panel-01:hover::before {
+  background: linear-gradient(
+    180deg,
+    rgba(88, 95, 106, 0.6) 0%,
+    rgba(17, 17, 17, 0.78) 100%
+  );
+}
+
+.core-panel.panel-02:hover::before {
+  background: linear-gradient(
+    180deg,
+    rgba(42, 47, 55, 0.58) 0%,
+    rgba(17, 17, 17, 0.78) 100%
+  );
+}
+
+/* Iconic HAUG-style 01 / 02 Number with Diagonal Gray Slash */
+.core-number {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(3.8rem, 6.2vw, 5.6rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  margin-bottom: 22px;
+  padding-bottom: 10px;
+}
+
+.core-number::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  bottom: 4px;
+  height: 4px;
+  background: #a1a7b3;
+  transform: rotate(-11deg);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.core-panel:hover .core-number::after {
+  background: var(--white);
+  transform: rotate(-8deg) scaleX(1.06);
+}
+
+.core-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d1d5db;
+  margin-bottom: 12px;
+}
+
+.core-panel h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.12;
+  max-width: 480px;
+  margin: 0 0 14px;
+}
+
+.core-panel p {
+  font-size: 0.98rem;
+  color: #e5e7eb;
+  max-width: 460px;
+  margin: 0 0 26px;
+}
+
+.core-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.core-pills span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 5px 11px;
+  backdrop-filter: blur(4px);
+}
+
+.core-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 13px 26px;
+  border: 1.5px solid var(--white);
+  background: rgba(17, 17, 17, 0.35);
+  color: var(--white);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.core-panel:hover .core-enter-btn {
+  background: var(--white);
+  color: var(--black);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   Compact High-Level Visual Mosaic (Low-Scroll Showcase)
+   ========================================================= */
+.showcase-strip {
+  padding: 52px 0 48px;
+  background: var(--white);
+}
+
+.strip-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.strip-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+  margin: 0;
+  color: var(--black);
+}
+
+.strip-head p {
+  margin: 0;
+  color: var(--gray-brand);
+  font-size: 0.94rem;
+}
+
+.mosaic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.mosaic-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--charcoal);
+}
+
+.mosaic-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(20%) contrast(1.04);
+  transition: transform 0.55s ease, filter 0.4s ease;
+}
+
+.mosaic-card:hover img {
+  transform: scale(1.07);
+  filter: grayscale(0%);
+}
+
+.mosaic-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 36px 16px 14px;
+  background: linear-gradient(180deg, transparent 0%, rgba(17, 17, 17, 0.88) 100%);
+  color: var(--white);
+}
+
+.mosaic-caption small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  margin-bottom: 3px;
+}
+
+.mosaic-caption strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* =========================================================
+   Compact Corporate Profile & Clients Band (HAUG Minimalist)
+   ========================================================= */
+.clients-band {
+  background: var(--bg-soft);
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 40px 0;
+}
+
+.clients-split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 1.2fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.band-col {
+  border-left: 2px solid var(--gray-brand);
+  padding-left: 20px;
+}
+
+.band-col:first-child {
+  border-left: 3px solid var(--black);
+}
+
+.band-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray-brand);
+  margin-bottom: 8px;
+}
+
+.band-col h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0 0 8px;
+  color: var(--black);
+}
+
+.band-col p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--gray-dark);
+}
+
+.client-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.client-chip {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--black);
+  background: var(--white);
+  border: 1px solid var(--gray-line);
+  padding: 6px 13px;
+}
+
+/* =========================================================
+   HAUG-Inspired Architectural Footer (Light Gray + Vertical Lines)
+   ========================================================= */
+.haug-footer {
+  background: var(--bg-light);
+  border-top: 3px solid var(--black);
+  padding: 54px 0 32px;
+  color: var(--black);
+}
+
+.haug-footer-top {
+  display: grid;
+  grid-template-columns: 220px repeat(4, 1fr);
+  gap: 28px;
+  padding-bottom: 42px;
+}
+
+.footer-brand img {
+  width: 122px;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.footer-brand p {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gray-dark);
+}
+
+.footer-col {
+  border-left: 1px solid #9ca3af;
+  padding-left: 16px;
+}
+
+.footer-col h4 {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+  color: var(--black);
+}
+
+.footer-col .sub-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray-brand);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.footer-col p,
+.footer-col a {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--gray-dark);
+  margin: 0 0 8px;
+  line-height: 1.45;
+  transition: color 0.2s ease;
+}
+
+.footer-col a:hover {
+  color: var(--black);
+  text-decoration: underline;
+}
+
+.haug-footer-bottom {
+  border-top: 1px solid var(--gray-line);
+  padding-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: var(--gray-dark);
+}
+
+.footer-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-quick-links a {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.footer-quick-links a:hover {
+  color: var(--gray-brand);
+}
+
+/* Floating WhatsApp Button (Clean Monochrome + Green Indicator) */
+.wa-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--black);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 12px 18px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.wa-float::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.wa-float:hover {
+  background: var(--gray-brand);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   Responsive Breakpoints
+   ========================================================= */
+@media (max-width: 1060px) {
+  .mosaic-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .haug-footer-top {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .clients-split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 820px) {
+  .split-core {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .core-panel {
+    min-height: 52vh;
+    padding: 52px 24px;
+  }
+
+  .core-panel:first-child {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  .main-nav {
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-bottom: 2px solid var(--black);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 24px 20px;
+    display: none;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .main-nav a {
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+}
+
+@media (max-width: 560px) {
+  .mosaic-grid,
+  .haug-footer-top {
+    grid-template-columns: 1fr;
+  }
+}
