@@ -5,6 +5,8 @@
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initTabs();
+  initQuickTabLinks();
+  initSubfilters();
   initRoadmaps();
   initFaqs();
   initQuoteWizard();
@@ -165,20 +167,24 @@ function initQuoteWizard() {
     ],
     fabricacion: [
       {
-        title: 'Espesadores — Fabricación y Suministro',
-        desc: 'Rastras, feedwell, tubo torque, tie rods, HPU, reductores y repuestos.'
+        title: 'Repuestos de Espesadores de Relaves y Concentrado',
+        desc: 'Rastras, tubo torque, feedwell, tie rods, drive, corona, HPU y reductores.'
       },
       {
-        title: 'Misceláneos para Planta y Calderería',
-        desc: 'Tanques, chutes, piping, estructuras, polines, HDPE y blindaje de acarreo.'
+        title: 'Ingeniería y Diseño 3D / FRP',
+        desc: 'Ingeniería inversa, cálculos estructurales FEA, techos FRP y planos CAD.'
       },
       {
-        title: 'Ingeniería Inversa y de Detalle',
-        desc: 'Levantamiento en sitio, modelamiento SolidWorks/AutoCAD y fabricación local.'
+        title: 'Misceláneos y Otros',
+        desc: 'Rotopala, cajón distribuidor, polines, tanques a presión, engomado y HDPE.'
       },
       {
         title: 'Mantenimiento Oleohidráulico y END',
         desc: 'Bombas Warman/centrífugas, motores, cilindros y ensayos no destructivos.'
+      },
+      {
+        title: 'Repuestos y Servicios de Línea Amarilla',
+        desc: 'Blindaje 500 BHN en cucharones/tolvas, barras roladas, barrenado y NDT.'
       }
     ]
   };
@@ -402,5 +408,45 @@ function initLightbox() {
     if (e.key === 'Escape') closeLightbox();
     if (e.key === 'ArrowLeft') step(-1);
     if (e.key === 'ArrowRight') step(1);
+  });
+}
+
+/* 7. Quick-Access Links that scroll to #lineas and activate target tab */
+function initQuickTabLinks() {
+  document.querySelectorAll('[data-open-tab]').forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      const targetTab = trigger.getAttribute('data-open-tab');
+      const tabBtn = document.querySelector(`[data-tab-target="${targetTab}"]`);
+      if (tabBtn) {
+        e.preventDefault();
+        tabBtn.click();
+        const section = document.getElementById('lineas');
+        if (section) {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+}
+
+/* 8. Gallery Subfilters (e.g., Espesadores: Todos / Fabricación / Suministro) */
+function initSubfilters() {
+  document.querySelectorAll('[data-subfilter-scope]').forEach((scope) => {
+    const buttons = scope.querySelectorAll('[data-subfilter]');
+    const cards = scope.querySelectorAll('[data-category]');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-subfilter');
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          const match = filter === 'all' || cat === filter;
+          card.classList.toggle('is-hidden', !match);
+        });
+      });
+    });
   });
 }
